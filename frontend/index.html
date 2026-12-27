@@ -13,6 +13,7 @@
         <h1>Twiggy Genie</h1>
         <div class="nav-actions">
     <button id="loginBtn">Login</button>
+    <button id="registerBtn">Sign Up</button>
     <button id="cartBtn">
     Cart <span id="cartCount" class="cart-count" hidden>0</span>
 </button>
@@ -42,6 +43,29 @@
         <div id="restaurants" class="restaurant-grid"></div>
         <div id="message"></div>
     </main>
+    <div id="registerModal" class="modal" hidden>
+    <form id="registerForm" class="login-box">
+        <h2>Create your account</h2>
+
+        <input type="text" id="regName"
+               placeholder="Full name" required>
+
+        <input type="email" id="regEmail"
+               placeholder="Email address" required>
+
+        <input type="password" id="regPassword"
+               placeholder="Password (minimum 8 characters)"
+               minlength="8" required>
+
+        <input type="text" id="regCity"
+               placeholder="City (e.g. Bengaluru)" required>
+
+        <p id="registerMessage"></p>
+
+        <button type="submit">Create Account</button>
+        <button type="button" id="closeRegister">Cancel</button>
+    </form>
+</div>
 <div id="loginModal" class="modal" hidden>
     <form id="loginForm" class="login-box">
         <h2>Welcome back!</h2>

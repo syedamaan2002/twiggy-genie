@@ -532,3 +532,64 @@ async function updateCartCount() {
     }
 }
 updateCartCount();
+// User registration
+const registerBtn = document.getElementById("registerBtn");
+const registerModal = document.getElementById("registerModal");
+const registerForm = document.getElementById("registerForm");
+const registerMessage = document.getElementById("registerMessage");
+
+registerBtn.onclick = () => {
+    registerMessage.textContent = "";
+    registerModal.hidden = false;
+};
+
+document.getElementById("closeRegister").onclick = () => {
+    registerModal.hidden = true;
+};
+
+registerForm.onsubmit = async event => {
+    event.preventDefault();
+
+    const name = document.getElementById("regName").value.trim();
+    const email = document.getElementById("regEmail").value.trim();
+    const password = document.getElementById("regPassword").value;
+    const city = document.getElementById("regCity").value.trim();
+
+    registerMessage.textContent = "Creating account...";
+
+    try {
+        const response = await fetch(`${API}/auth/register`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name,
+                email,
+                password,
+                city,
+                diet: "veg",
+                allergens: []
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Registration failed");
+        }
+
+        registerForm.reset();
+        registerModal.hidden = true;
+
+        // Registration does not assume a token is returned.
+        // Open the existing login form instead.
+        loginForm.reset();
+        loginModal.hidden = false;
+        loginMessage.textContent =
+            "Account created! Please log in.";
+
+    } catch (error) {
+        registerMessage.textContent = error.message;
+    }
+};

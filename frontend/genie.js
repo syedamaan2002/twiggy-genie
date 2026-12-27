@@ -2,7 +2,7 @@ const chatForm = document.getElementById("chat-form");
 const userInput = document.getElementById("user-input");
 const messages = document.getElementById("messages");
 
-const API = "https://twiggy-genie-backend-paaa.onrender.com/api";
+const API = "http://localhost:3000/api";
 
 function addMessage(text, role) {
     const message = document.createElement("div");
