@@ -305,7 +305,7 @@ async function askGenie(
 
   const transport =
     new StreamableHTTPClientTransport(
-      new URL("http://localhost:4000/mcp"),
+      new URL(process.env.MCP_URL || "http://localhost:4000/mcp"),
       {
         requestInit: {
           headers: {
