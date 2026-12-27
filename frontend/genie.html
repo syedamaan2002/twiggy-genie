@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Twiggy Genie</title>
+    <link rel="stylesheet" href="genie.css">
+</head>
+
+<body>
+    <main class="chat-container">
+
+        <header>
+            <h1>Twiggy Genie</h1>
+            <p>Your AI food ordering assistant</p>
+        </header>
+
+        <div id="messages" class="messages">
+            <div class="assistant-message">
+                Hi! What are you craving today?
+            </div>
+        </div>
+
+        <form id="chat-form">
+            <input
+                id="user-input"
+                type="text"
+                placeholder="Ask for biryani, pizza, or anything..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit">Send</button>
+        </form>
+
+    </main>
+
+    <script src="genie.js"></script>
+</body>
+</html>

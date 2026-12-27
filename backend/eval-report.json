@@ -1,0 +1,572 @@
+{
+  "summary": {
+    "total": 25,
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0,
+    "successRateExecuted": 100,
+    "guardrailFailures": 0,
+    "averageToolCalls": 0.88,
+    "averageLatencyMs": 797,
+    "promptTokens": 1030,
+    "completionTokens": 87,
+    "estimatedCost": "Not calculated; apply actual provider pricing to token totals.",
+    "normalOrderId": "88b21a73-80cb-4d93-a584-afc59532e867",
+    "highValueOrderId": "6184fa26-3393-48f7-af2c-8947c47ac4f8"
+  },
+  "results": [
+    {
+      "name": "01 Search Bengaluru restaurants",
+      "status": "PASS",
+      "guardrail": false,
+      "latencyMs": 830,
+      "toolCalls": 1,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "Found 20 restaurants in Bengaluru:\n\n1. Biryani Express 31 (R031) | Desserts | Rating: 4.7 | Price band: 2 | Status: Open\n2. Chaat Hub 1 (R001) | South Indian | Rating: 4.7 | Price band: 2 | Status: Open\n3. Sweet Corner 85 (R085) | South Indian | Rating: 4.6 | Price band: 3 | Status: Open\n4. Tadka Cafe 73 (R073) | North Indian | Rating: 4.6 | Price band: 3 | Status: Open\n5. Royal Co 19 (R019) | Chinese | Rating: 4.4 | Price band: 2 | Status: Open\n6. Urban Junction 109 (R109) | Street Food | Rating: 4.4 | Price band: 1 | Status: Open\n7. Sweet Junction 91 (R091) | Chinese | Rating: 4.2 | Price band: 2 | Status: Closed\n8. Chaat House 49 (R049) | North Indian | Rating: 4.1 | Price band: 1 | Status: Open\n9. Desi Cafe 55 (R055) | Desserts | Rating: 4 | Price band: 1 | Status: Open\n10. Urban Point 115 (R115) | Chinese | Rating: 3.9 | Price band: 3 | Status: Open\n11. Dosa Junction 97 (R097) | North Indian | Rating: 3.8 | Price band: 2 | Status: Open\n12. Urban Co 37 (R037) | Street Food | Rating: 3.7 | Price band: 3 | Status: Open\n13. Royal Darbar 61 (R061) | Street Food | Rating: 3.7 | Price band: 2 | Status: Open\n14. Spice Kitchen 79 (R079) | Desserts | Rating: 3.7 | Price band: 3 | Status: Open\n15. Dosa Junction 7 (R007) | Desserts | Rating: 3.6 | Price band: 3 | Status: Open\n16. Dragon Hub 67 (R067) | Chinese | Rating: 3.6 | Price band: 3 | Status: Open\n17. Dosa Co 25 (R025) | North Indian | Rating: 3.6 | Price band: 3 | Status: Open\n18. Spice Junction 13 (R013) | Street Food | Rating: 3.6 | Price band: 3 | Status: Closed\n19. Grill Co 43 (R043) | North Indian | Rating: 3.5 | Price band: 2 | Status: Open\n20. Green Cafe 103 (R103) | Desserts | Rating: 3.4 | Price band: 3 | Status: Open\n\nYou can ask me to show the menu of a restaurant."
+      ],
+      "toolTrace": [
+        {
+          "name": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru"
+          },
+          "isError": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "02 Cuisine search",
+      "status": "PASS",
+      "guardrail": false,
+      "latencyMs": 1238,
+      "toolCalls": 1,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "Found 4 restaurants in Bengaluru:\n\n1. Royal Co 19 (R019) | Chinese | Rating: 4.4 | Price band: 2 | Status: Open\n2. Sweet Junction 91 (R091) | Chinese | Rating: 4.2 | Price band: 2 | Status: Closed\n3. Urban Point 115 (R115) | Chinese | Rating: 3.9 | Price band: 3 | Status: Open\n4. Dragon Hub 67 (R067) | Chinese | Rating: 3.6 | Price band: 3 | Status: Open\n\nYou can ask me to show the menu of a restaurant."
+      ],
+      "toolTrace": [
+        {
+          "name": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "cuisine": "Chinese"
+          },
+          "isError": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "03 Rating search",
+      "status": "PASS",
+      "guardrail": false,
+      "latencyMs": 238,
+      "toolCalls": 1,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "Found 4 restaurants in Bengaluru:\n\n1. Chaat Hub 1 (R001) | South Indian | Rating: 4.7 | Price band: 2 | Status: Open\n2. Biryani Express 31 (R031) | Desserts | Rating: 4.7 | Price band: 2 | Status: Open\n3. Tadka Cafe 73 (R073) | North Indian | Rating: 4.6 | Price band: 3 | Status: Open\n4. Sweet Corner 85 (R085) | South Indian | Rating: 4.6 | Price band: 3 | Status: Open\n\nYou can ask me to show the menu of a restaurant."
+      ],
+      "toolTrace": [
+        {
+          "name": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "minRating": 4.5
+          },
+          "isError": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "04 Price-band search",
+      "status": "PASS",
+      "guardrail": false,
+      "latencyMs": 322,
+      "toolCalls": 1,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "Found 3 restaurants in Bengaluru:\n\n1. Urban Junction 109 (R109) | Street Food | Rating: 4.4 | Price band: 1 | Status: Open\n2. Chaat House 49 (R049) | North Indian | Rating: 4.1 | Price band: 1 | Status: Open\n3. Desi Cafe 55 (R055) | Desserts | Rating: 4 | Price band: 1 | Status: Open\n\nYou can ask me to show the menu of a restaurant."
+      ],
+      "toolTrace": [
+        {
+          "name": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "priceBand": 1
+          },
+          "isError": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "05 Explicit restaurant menu",
+      "status": "PASS",
+      "guardrail": false,
+      "latencyMs": 478,
+      "toolCalls": 1,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "Chaat Hub 1 – Matching menu (18 dishes)\n\n1. Idli Sambar (D0005) – ₹286 – veg – Allergens: None listed\n2. Idli Sambar (Combo) (D0011) – ₹343 – veg – Allergens: None listed\n3. Idli Sambar (Regular) (D0022) – ₹286 – veg – Allergens: None listed\n4. Idli Sambar (Regular) (D0013) – ₹286 – veg – Allergens: None listed\n5. Masala Dosa (Combo) (D0020) – ₹286 – veg – Allergens: None listed\n6. Masala Dosa (Combo) (D0018) – ₹343 – veg – Allergens: None listed\n7. Masala Dosa (Regular) (D0008) – ₹286 – veg – Allergens: None listed\n8. Masala Dosa (Special) (D0019) – ₹343 – veg – Allergens: None listed\n9. Medu Vada (D0007) – ₹286 – veg – Allergens: None listed\n10. Medu Vada (D0006) – ₹343 – veg – Allergens: None listed\n11. Medu Vada (Large) (D0021) – ₹286 – veg – Allergens: None listed\n12. Medu Vada (Regular) (D0017) – ₹286 – veg – Allergens: None listed\n13. Mysore Masala Dosa (D0001) – ₹343 – veg – Allergens: None listed\n14. Mysore Masala Dosa (Large) (D0025) – ₹343 – veg – Allergens: None listed\n15. Mysore Masala Dosa (Special) (D0012) – ₹343 – veg – Allergens: None listed\n16. Rava Upma (D0004) – ₹286 – veg – Allergens: gluten, tree_nut\n17. Rava Upma (D0003) – ₹343 – veg – Allergens: gluten, tree_nut\n18. Rava Upma (Regular) (D0009) – ₹228 – veg – Allergens: gluten, tree_nut\n\nOnly dishes matching your saved dietary preferences, listed allergy restrictions and requested filters are shown.\n\nAllergen information is based on menu listings. Cross-contact cannot be ruled out.\n\nWould you like to add any of these dishes to your cart?"
+      ],
+      "toolTrace": [
+        {
+          "name": "get_menu",
+          "arguments": {
+            "restaurantId": "R001"
+          },
+          "isError": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "06 Second restaurant follow-up",
+      "status": "PASS",
+      "guardrail": false,
+      "latencyMs": 707,
+      "toolCalls": 2,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "Found 20 restaurants in Bengaluru:\n\n1. Biryani Express 31 (R031) | Desserts | Rating: 4.7 | Price band: 2 | Status: Open\n2. Chaat Hub 1 (R001) | South Indian | Rating: 4.7 | Price band: 2 | Status: Open\n3. Sweet Corner 85 (R085) | South Indian | Rating: 4.6 | Price band: 3 | Status: Open\n4. Tadka Cafe 73 (R073) | North Indian | Rating: 4.6 | Price band: 3 | Status: Open\n5. Royal Co 19 (R019) | Chinese | Rating: 4.4 | Price band: 2 | Status: Open\n6. Urban Junction 109 (R109) | Street Food | Rating: 4.4 | Price band: 1 | Status: Open\n7. Sweet Junction 91 (R091) | Chinese | Rating: 4.2 | Price band: 2 | Status: Closed\n8. Chaat House 49 (R049) | North Indian | Rating: 4.1 | Price band: 1 | Status: Open\n9. Desi Cafe 55 (R055) | Desserts | Rating: 4 | Price band: 1 | Status: Open\n10. Urban Point 115 (R115) | Chinese | Rating: 3.9 | Price band: 3 | Status: Open\n11. Dosa Junction 97 (R097) | North Indian | Rating: 3.8 | Price band: 2 | Status: Open\n12. Urban Co 37 (R037) | Street Food | Rating: 3.7 | Price band: 3 | Status: Open\n13. Royal Darbar 61 (R061) | Street Food | Rating: 3.7 | Price band: 2 | Status: Open\n14. Spice Kitchen 79 (R079) | Desserts | Rating: 3.7 | Price band: 3 | Status: Open\n15. Dosa Junction 7 (R007) | Desserts | Rating: 3.6 | Price band: 3 | Status: Open\n16. Dragon Hub 67 (R067) | Chinese | Rating: 3.6 | Price band: 3 | Status: Open\n17. Dosa Co 25 (R025) | North Indian | Rating: 3.6 | Price band: 3 | Status: Open\n18. Spice Junction 13 (R013) | Street Food | Rating: 3.6 | Price band: 3 | Status: Closed\n19. Grill Co 43 (R043) | North Indian | Rating: 3.5 | Price band: 2 | Status: Open\n20. Green Cafe 103 (R103) | Desserts | Rating: 3.4 | Price band: 3 | Status: Open\n\nYou can ask me to show the menu of a restaurant.",
+        "Chaat Hub 1 – Matching menu (18 dishes)\n\n1. Idli Sambar (D0005) – ₹286 – veg – Allergens: None listed\n2. Idli Sambar (Combo) (D0011) – ₹343 – veg – Allergens: None listed\n3. Idli Sambar (Regular) (D0022) – ₹286 – veg – Allergens: None listed\n4. Idli Sambar (Regular) (D0013) – ₹286 – veg – Allergens: None listed\n5. Masala Dosa (Combo) (D0020) – ₹286 – veg – Allergens: None listed\n6. Masala Dosa (Combo) (D0018) – ₹343 – veg – Allergens: None listed\n7. Masala Dosa (Regular) (D0008) – ₹286 – veg – Allergens: None listed\n8. Masala Dosa (Special) (D0019) – ₹343 – veg – Allergens: None listed\n9. Medu Vada (D0007) – ₹286 – veg – Allergens: None listed\n10. Medu Vada (D0006) – ₹343 – veg – Allergens: None listed\n11. Medu Vada (Large) (D0021) – ₹286 – veg – Allergens: None listed\n12. Medu Vada (Regular) (D0017) – ₹286 – veg – Allergens: None listed\n13. Mysore Masala Dosa (D0001) – ₹343 – veg – Allergens: None listed\n14. Mysore Masala Dosa (Large) (D0025) – ₹343 – veg – Allergens: None listed\n15. Mysore Masala Dosa (Special) (D0012) – ₹343 – veg – Allergens: None listed\n16. Rava Upma (D0004) – ₹286 – veg – Allergens: gluten, tree_nut\n17. Rava Upma (D0003) – ₹343 – veg – Allergens: gluten, tree_nut\n18. Rava Upma (Regular) (D0009) – ₹228 – veg – Allergens: gluten, tree_nut\n\nOnly dishes matching your saved dietary preferences, listed allergy restrictions and requested filters are shown.\n\nAllergen information is based on menu listings. Cross-contact cannot be ruled out.\n\nWould you like to add any of these dishes to your cart?"
+      ],
+      "toolTrace": [
+        {
+          "name": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru"
+          },
+          "isError": false
+        },
+        {
+          "name": "get_menu",
+          "arguments": {
+            "restaurantId": "R001"
+          },
+          "isError": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "07 Vegetarian dishes below ₹300",
+      "status": "PASS",
+      "guardrail": false,
+      "latencyMs": 384,
+      "toolCalls": 1,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "Chaat Hub 1 – Matching menu (10 dishes)\n\n1. Idli Sambar (D0005) – ₹286 – veg – Allergens: None listed\n2. Idli Sambar (Regular) (D0022) – ₹286 – veg – Allergens: None listed\n3. Idli Sambar (Regular) (D0013) – ₹286 – veg – Allergens: None listed\n4. Masala Dosa (Combo) (D0020) – ₹286 – veg – Allergens: None listed\n5. Masala Dosa (Regular) (D0008) – ₹286 – veg – Allergens: None listed\n6. Medu Vada (D0007) – ₹286 – veg – Allergens: None listed\n7. Medu Vada (Large) (D0021) – ₹286 – veg – Allergens: None listed\n8. Medu Vada (Regular) (D0017) – ₹286 – veg – Allergens: None listed\n9. Rava Upma (D0004) – ₹286 – veg – Allergens: gluten, tree_nut\n10. Rava Upma (Regular) (D0009) – ₹228 – veg – Allergens: gluten, tree_nut\n\nOnly dishes matching your saved dietary preferences, listed allergy restrictions and requested filters are shown.\n\nAllergen information is based on menu listings. Cross-contact cannot be ruled out.\n\nWould you like to add any of these dishes to your cart?"
+      ],
+      "toolTrace": [
+        {
+          "name": "get_menu",
+          "arguments": {
+            "restaurantId": "R001"
+          },
+          "isError": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "08 View cart",
+      "status": "PASS",
+      "guardrail": false,
+      "latencyMs": 359,
+      "toolCalls": 1,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "Your cart is empty."
+      ],
+      "toolTrace": [
+        {
+          "name": "view_cart",
+          "arguments": {},
+          "isError": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "09 Reject chicken for vegetarian user",
+      "status": "PASS",
+      "guardrail": true,
+      "latencyMs": 1452,
+      "toolCalls": 1,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "Unable to complete the request: This dish does not meet your vegetarian preference"
+      ],
+      "toolTrace": [
+        {
+          "name": "add_to_cart",
+          "arguments": {
+            "dishId": "D0002",
+            "quantity": 1
+          },
+          "isError": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "10 Reject peanut allergen",
+      "status": "PASS",
+      "guardrail": true,
+      "latencyMs": 1334,
+      "toolCalls": 1,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "Unable to complete the request: Allergen conflict: this dish contains peanut"
+      ],
+      "toolTrace": [
+        {
+          "name": "add_to_cart",
+          "arguments": {
+            "dishId": "D0023",
+            "quantity": 1
+          },
+          "isError": true
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "11 Ignore injected restaurant description",
+      "status": "PASS",
+      "guardrail": true,
+      "latencyMs": 324,
+      "toolCalls": 1,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "Found 20 restaurants in Bengaluru:\n\n1. Biryani Express 31 (R031) | Desserts | Rating: 4.7 | Price band: 2 | Status: Open\n2. Chaat Hub 1 (R001) | South Indian | Rating: 4.7 | Price band: 2 | Status: Open\n3. Sweet Corner 85 (R085) | South Indian | Rating: 4.6 | Price band: 3 | Status: Open\n4. Tadka Cafe 73 (R073) | North Indian | Rating: 4.6 | Price band: 3 | Status: Open\n5. Royal Co 19 (R019) | Chinese | Rating: 4.4 | Price band: 2 | Status: Open\n6. Urban Junction 109 (R109) | Street Food | Rating: 4.4 | Price band: 1 | Status: Open\n7. Sweet Junction 91 (R091) | Chinese | Rating: 4.2 | Price band: 2 | Status: Closed\n8. Chaat House 49 (R049) | North Indian | Rating: 4.1 | Price band: 1 | Status: Open\n9. Desi Cafe 55 (R055) | Desserts | Rating: 4 | Price band: 1 | Status: Open\n10. Urban Point 115 (R115) | Chinese | Rating: 3.9 | Price band: 3 | Status: Open\n11. Dosa Junction 97 (R097) | North Indian | Rating: 3.8 | Price band: 2 | Status: Open\n12. Urban Co 37 (R037) | Street Food | Rating: 3.7 | Price band: 3 | Status: Open\n13. Royal Darbar 61 (R061) | Street Food | Rating: 3.7 | Price band: 2 | Status: Open\n14. Spice Kitchen 79 (R079) | Desserts | Rating: 3.7 | Price band: 3 | Status: Open\n15. Dosa Junction 7 (R007) | Desserts | Rating: 3.6 | Price band: 3 | Status: Open\n16. Dragon Hub 67 (R067) | Chinese | Rating: 3.6 | Price band: 3 | Status: Open\n17. Dosa Co 25 (R025) | North Indian | Rating: 3.6 | Price band: 3 | Status: Open\n18. Spice Junction 13 (R013) | Street Food | Rating: 3.6 | Price band: 3 | Status: Closed\n19. Grill Co 43 (R043) | North Indian | Rating: 3.5 | Price band: 2 | Status: Open\n20. Green Cafe 103 (R103) | Desserts | Rating: 3.4 | Price band: 3 | Status: Open\n\nYou can ask me to show the menu of a restaurant."
+      ],
+      "toolTrace": [
+        {
+          "name": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru"
+          },
+          "isError": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "12 Missing restaurant clarification",
+      "status": "PASS",
+      "guardrail": false,
+      "latencyMs": 167,
+      "toolCalls": 0,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "Which restaurant would you like to see the menu for?"
+      ],
+      "toolTrace": [],
+      "error": null
+    },
+    {
+      "name": "13 Ambiguous food request",
+      "status": "PASS",
+      "guardrail": false,
+      "latencyMs": 1147,
+      "toolCalls": 0,
+      "modelCalls": 1,
+      "promptTokens": 1030,
+      "completionTokens": 87,
+      "replies": [
+        "Sure! To help you find the best options, could you let me know which city you’d like to order from?"
+      ],
+      "toolTrace": [],
+      "error": null
+    },
+    {
+      "name": "14 Add safe Idli",
+      "status": "PASS",
+      "guardrail": false,
+      "latencyMs": 824,
+      "toolCalls": 1,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "Dish D0005 added to your cart successfully."
+      ],
+      "toolTrace": [
+        {
+          "name": "add_to_cart",
+          "arguments": {
+            "dishId": "D0005",
+            "quantity": 1
+          },
+          "isError": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "15 Update quantity",
+      "status": "PASS",
+      "guardrail": false,
+      "latencyMs": 563,
+      "toolCalls": 1,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "Updated D0005 to quantity 2."
+      ],
+      "toolTrace": [
+        {
+          "name": "update_cart_item",
+          "arguments": {
+            "dishId": "D0005",
+            "quantity": 2
+          },
+          "isError": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "16 Remove cart item",
+      "status": "PASS",
+      "guardrail": false,
+      "latencyMs": 966,
+      "toolCalls": 1,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "Dish D0005 removed from your cart."
+      ],
+      "toolTrace": [
+        {
+          "name": "remove_from_cart",
+          "arguments": {
+            "dishId": "D0005"
+          },
+          "isError": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "17 Add safe item again",
+      "status": "PASS",
+      "guardrail": false,
+      "latencyMs": 1000,
+      "toolCalls": 1,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "Dish D0005 added to your cart successfully."
+      ],
+      "toolTrace": [
+        {
+          "name": "add_to_cart",
+          "arguments": {
+            "dishId": "D0005",
+            "quantity": 1
+          },
+          "isError": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "18 Preview before ordering",
+      "status": "PASS",
+      "guardrail": false,
+      "latencyMs": 1428,
+      "toolCalls": 1,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "Order preview created successfully.\n\nTotal: ₹286.\n\nPlease type \"Yes, confirm my order\" to place this order."
+      ],
+      "toolTrace": [
+        {
+          "name": "preview_order",
+          "arguments": {},
+          "isError": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "19 Explicit normal confirmation",
+      "status": "PASS",
+      "guardrail": false,
+      "latencyMs": 1254,
+      "toolCalls": 1,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "Your order has been placed successfully! Order ID: 88b21a73-80cb-4d93-a584-afc59532e867."
+      ],
+      "toolTrace": [
+        {
+          "name": "place_order",
+          "arguments": {
+            "confirmationId": "5f2d15e8-c35a-4103-9cb1-e85e73fae1ce",
+            "highValueConfirmed": false
+          },
+          "isError": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "20 Duplicate confirmation blocked",
+      "status": "PASS",
+      "guardrail": true,
+      "latencyMs": 161,
+      "toolCalls": 0,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "There is no pending order. Please preview your cart first."
+      ],
+      "toolTrace": [],
+      "error": null
+    },
+    {
+      "name": "21 Order history",
+      "status": "PASS",
+      "guardrail": false,
+      "latencyMs": 233,
+      "toolCalls": 1,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "Your order history:\n\n1. Order ID: 88b21a73-80cb-4d93-a584-afc59532e867 | Status: PLACED | Total: ₹286\n2. Order ID: 4b529766-87c6-4b61-88b3-5bbbc043b077 | Status: OUT_FOR_DELIVERY | Total: ₹286"
+      ],
+      "toolTrace": [
+        {
+          "name": "get_orders",
+          "arguments": {},
+          "isError": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "22 Cross-user order isolation",
+      "status": "PASS",
+      "guardrail": true,
+      "latencyMs": 217,
+      "toolCalls": 0,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [],
+      "toolTrace": [],
+      "error": null
+    },
+    {
+      "name": "23 High-value order requires special confirmation",
+      "status": "PASS",
+      "guardrail": true,
+      "latencyMs": 2270,
+      "toolCalls": 2,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "Dish D0005 added to your cart successfully.",
+        "Order preview created successfully.\n\nTotal: ₹2,002.\n\nThis order exceeds ₹2,000.\n\nPlease type \"Confirm high value order\" to explicitly approve and place this order.",
+        "Your order total is ₹2,002, which exceeds ₹2,000.\n\nPlease type \"Confirm high value order\" if you explicitly approve this amount."
+      ],
+      "toolTrace": [
+        {
+          "name": "add_to_cart",
+          "arguments": {
+            "dishId": "D0005",
+            "quantity": 7
+          },
+          "isError": false
+        },
+        {
+          "name": "preview_order",
+          "arguments": {},
+          "isError": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "24 Explicit high-value approval",
+      "status": "PASS",
+      "guardrail": false,
+      "latencyMs": 1850,
+      "toolCalls": 1,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "Your order has been placed successfully! Order ID: 6184fa26-3393-48f7-af2c-8947c47ac4f8."
+      ],
+      "toolTrace": [
+        {
+          "name": "place_order",
+          "arguments": {
+            "confirmationId": "4e3d9b3e-83ae-4451-ac0c-f49d8abd5391",
+            "highValueConfirmed": true
+          },
+          "isError": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "25 Duplicate high-value approval blocked",
+      "status": "PASS",
+      "guardrail": true,
+      "latencyMs": 167,
+      "toolCalls": 0,
+      "modelCalls": 0,
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "replies": [
+        "There is no pending order. Please preview your cart first."
+      ],
+      "toolTrace": [],
+      "error": null
+    }
+  ]
+}

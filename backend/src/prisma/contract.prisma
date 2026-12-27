@@ -1,0 +1,113 @@
+// use prisma-8
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+model User {
+  id            Int            @id @default(autoincrement())
+  email         String         @unique
+  password      String
+  name          String
+  address       String?
+  city          String
+  diet          String
+  allergens     String[]
+  budget        Int            @default(500)
+  carts         Cart[]
+  orders        Order[]
+  confirmations Confirmation[]
+  createdAt     DateTime       @default(now()) @onCreate(now())
+}
+
+model Restaurant {
+  openHours String?
+  id          String  @id
+  name        String
+  city        String
+  cuisine     String
+  description String?
+  rating      Float
+  isOpen      Boolean
+  priceBand   Int
+  latitude    Float
+  longitude   Float
+  dishes      Dish[]
+  carts       Cart[]
+  orders      Order[]
+}
+
+model Dish {
+  rating Float?
+  id           String      @id
+  restaurantId String
+  restaurant   Restaurant  @relation(fields: [restaurantId], references: [id])
+  name         String
+  description  String?
+  vegType      String
+  jainFriendly Boolean
+  spiceLevel   Int
+  allergens    String[]
+  price        Int
+  prepMinutes  Int
+  cartItems    CartItem[]
+  orderItems   OrderItem[]
+
+  @@index([restaurantId])
+}
+
+model Cart {
+  id            Int            @id @default(autoincrement())
+  userId        Int
+  user          User           @relation(fields: [userId], references: [id])
+  restaurantId  String
+  restaurant    Restaurant     @relation(fields: [restaurantId], references: [id])
+  items         CartItem[]
+  confirmations Confirmation[]
+  createdAt     DateTime       @default(now()) @onCreate(now())
+}
+
+model CartItem {
+  id       Int    @id @default(autoincrement())
+  cartId   Int
+  cart     Cart   @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  dishId   String
+  dish     Dish   @relation(fields: [dishId], references: [id])
+  quantity Int    @default(1)
+
+  @@unique([cartId, dishId])
+}
+
+model Confirmation {
+  id        String   @id
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  cartId    Int
+  cart      Cart     @relation(fields: [cartId], references: [id])
+  cartHash  String
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now()) @onCreate(now())
+}
+
+model Order {
+  id           String      @id
+  userId       Int
+  user         User        @relation(fields: [userId], references: [id])
+  restaurantId String
+  restaurant   Restaurant  @relation(fields: [restaurantId], references: [id])
+  status       String      @default("PLACED")
+  total        Int
+  items        OrderItem[]
+  createdAt    DateTime    @default(now()) @onCreate(now())
+}
+
+model OrderItem {
+  id       Int    @id @default(autoincrement())
+  orderId  String
+  order    Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  dishId   String
+  dish     Dish   @relation(fields: [dishId], references: [id])
+  quantity Int
+  price    Int
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Twiggy Genie</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h1>Twiggy Genie</h1>
+        <div class="nav-actions">
+    <button id="loginBtn">Login</button>
+    <button id="cartBtn">
+    Cart <span id="cartCount" class="cart-count" hidden>0</span>
+</button>
+    <button id="ordersBtn">My Orders</button>
+</div>
+    </header>
+
+    <section class="hero">
+        <h2>Hungry? Let us help!</h2>
+        <p>Discover delicious food near you.</p>
+
+        <div class="filters">
+            <select id="cityFilter">
+                <option value="">All cities</option>
+                <option value="Bengaluru">Bengaluru</option>
+            </select>
+
+            <input type="text" id="searchInput"
+                   placeholder="Search restaurants...">
+
+            <button id="searchBtn">Search</button>
+        </div>
+    </section>
+
+    <main>
+        <h2 id="pageTitle">Explore Restaurants</h2>
+        <div id="restaurants" class="restaurant-grid"></div>
+        <div id="message"></div>
+    </main>
+<div id="loginModal" class="modal" hidden>
+    <form id="loginForm" class="login-box">
+        <h2>Welcome back!</h2>
+
+        <input type="email" id="email"
+               placeholder="Email address" required>
+
+        <input type="password" id="password"
+               placeholder="Password" required>
+
+        <p id="loginMessage"></p>
+
+        <button type="submit">Login</button>
+        <button type="button" id="closeLogin">Cancel</button>
+    </form>
+</div>
+<button id="checkoutBtn" class="checkout-btn" hidden>
+    Proceed to Checkout
+</button>
+<div id="toast" class="toast" hidden></div>
+<script src="script.js"></script>
+<!-- Floating Twiggy Genie -->
+<div class="genie-widget">
+    <div class="genie-chat" id="genieChat" hidden>
+        <div class="genie-widget-header">
+            <span>✨ Twiggy Genie</span>
+            <button id="closeGenie" type="button"
+                    aria-label="Close Genie">✕</button>
+        </div>
+
+        <iframe
+            src="genie.html"
+            title="Twiggy Genie Chatbot">
+        </iframe>
+    </div>
+
+    <button id="openGenie" class="genie-widget-button"
+            type="button" aria-expanded="false">
+        ✨ Ask Genie
+    </button>
+</div>
+
+<script>
+    const genieChat = document.getElementById("genieChat");
+    const openGenie = document.getElementById("openGenie");
+    const closeGenie = document.getElementById("closeGenie");
+
+    function toggleGenie() {
+        const opening = genieChat.hidden;
+
+        genieChat.hidden = !opening;
+        openGenie.setAttribute("aria-expanded", String(opening));
+        openGenie.textContent = opening
+            ? "✕ Close Genie"
+            : "✨ Ask Genie";
+    }
+
+    openGenie.addEventListener("click", toggleGenie);
+    closeGenie.addEventListener("click", toggleGenie);
+</script>
+</body>
+</html>
