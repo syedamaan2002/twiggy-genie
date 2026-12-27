@@ -1,4 +1,4 @@
-const API = "http://localhost:3000/api";
+const API = "https://twiggy-genie-backend-paaa.onrender.com/api";
 
 const restaurantsDiv = document.getElementById("restaurants");
 const message = document.getElementById("message");
