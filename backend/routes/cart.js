@@ -112,11 +112,28 @@ if (safetyError) {
         cart = existing.rows[0];
 
         if (cart.restaurantId !== dish.rows[0].restaurantId) {
-          await client.query("ROLLBACK");
-          return res.status(409).json({
-            error: "Your cart contains items from another restaurant."
-          });
-        }
+  const items = await client.query(
+    `SELECT 1 FROM "CartItem" WHERE "cartId" = $1 LIMIT 1`,
+    [cart.id]
+  );
+
+  if (items.rows.length > 0) {
+    await client.query("ROLLBACK");
+    return res.status(409).json({
+      error: "Your cart contains items from another restaurant."
+    });
+  }
+
+  const updatedCart = await client.query(
+    `UPDATE "Cart"
+     SET "restaurantId" = $1
+     WHERE "id" = $2
+     RETURNING *`,
+    [dish.rows[0].restaurantId, cart.id]
+  );
+
+  cart = updatedCart.rows[0];
+}
       } else {
         const created = await client.query(
           `INSERT INTO "Cart" ("userId", "restaurantId")
